@@ -77,7 +77,6 @@ int countchildofparent(listparent lp, string idloket);
 int countparentofchild(listparent lp, string idantrian);
 string inttostring(int angka);
 int waktukemenit(string hhmm);
-string padkolom(string teks, int lebar);
 void tampilkanantrianbystatus(listparent lp);
 bool ubahstatusantrian(listparent &lp, listbatal &lb, string idantrian, string statusbaru, string waktuinput, string alasanbatal);
 void tampilkanantrianperloket(listparent lp, string idloket);
@@ -86,5 +85,3 @@ void tampilkanriwayatbatal(listbatal lb);
 void tampilkanrekapkinerjaloket(listparent lp);
 
 #endif
-
-#endif // MLL_ANTRIAN_H_INCLUDED

@@ -1,5 +1,5 @@
-#ifndef tree_LOKET_H_INCLUDED
-#define tree_LOKET_H_INCLUDED
+#ifndef BST_Loket_H INCLUDED
+#define BST_Loket_H INCLUDED
 #include <iostream>
 #include <string>
 using namespace std;
@@ -34,4 +34,3 @@ int countnodestree(adrnode root);
 
 #endif
 
-#endif // tree_LOKET_H_INCLUDED

@@ -1,4 +1,4 @@
-#include "loketantrian.h"
+#include "MLL_Antrian.h"
 
 void createlistparent(listparent &lp) {
     lp.first = nullptr;
