@@ -32,6 +32,10 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="BST_Loket.cpp" />
+		<Unit filename="BST_Loket.h" />
+		<Unit filename="MLL_Antrian.cpp" />
+		<Unit filename="MLL_Antrian.h" />
 		<Unit filename="main.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
