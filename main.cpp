@@ -1,44 +1,51 @@
 #include <iostream>
 #include <string>
-#include "loketantrian.h"
-#include "tree_loket.h"
+#include "BST_Loket.h"
+#include "MLL_Antrian.h"
 
 using namespace std;
 
-// i.s. : lp, lb, dan roottree sudah diinisialisasi
-// f.s. : mengisi data awal simulasi loket dan nomor antrian ke dalam mll dan bst
-void muatdatasimulasi(listparent &lp, listbatal &lb, adrnode &roottree) {
-    infotypeparent l1 = {"l02", "teller", "open"};
-    infotypeparent l2 = {"l01", "cs", "open"};
-    infotypeparent l3 = {"l03", "teller", "closed"};
+void muatdatasimulasi(listparent &lp, listbatal &lb, adrnode &root) {
+    // 1. data loket (urutan sengaja acak: L03, L01, L05, L02, L04)
+    infotypeparent p3 = {"L03", "Teller", "closed"};
+    infotypeparent p1 = {"L01", "CS", "open"};
+    infotypeparent p5 = {"L05", "CS", "open"};
+    infotypeparent p2 = {"L02", "Teller", "open"};
+    infotypeparent p4 = {"L04", "Prioritas", "open"};
 
-    adrparent p1 = alokasiparent(l1);
-    adrparent p2 = alokasiparent(l2);
-    adrparent p3 = alokasiparent(l3);
+    // masukkan ke mll (parent)
+    insertfirstparent(lp, alokasiparent(p3));
+    insertfirstparent(lp, alokasiparent(p1));
+    insertfirstparent(lp, alokasiparent(p5));
+    insertfirstparent(lp, alokasiparent(p2));
+    insertfirstparent(lp, alokasiparent(p4));
 
-    insertfirstparent(lp, p1);
-    insertfirstparent(lp, p2);
-    insertfirstparent(lp, p3);
+    // masukkan ke bst (pakai infotypebst supaya tipe struct pasti cocok)
+    infotype b3 = {"L03", "Teller", "closed"};
+    infotype b1 = {"L01", "CS", "open"};
+    infotype b5 = {"L05", "CS", "open"};
+    infotype b2 = {"L02", "Teller", "open"};
+    infotype b4 = {"L04", "Prioritas", "open"};
 
-    inserttree(roottree, {l1.idloket, l1.jenisloket, l1.statusloket});
-    inserttree(roottree, {l2.idloket, l2.jenisloket, l2.statusloket});
-    inserttree(roottree, {l3.idloket, l3.jenisloket, l3.statusloket});
+    inserttree(root, b3);
+    inserttree(root, b1);
+    inserttree(root, b5);
+    inserttree(root, b2);
+    inserttree(root, b4);
 
-    // insert child menggunakan insertlastchild
-    insertlastchild(p2, alokasichild({"a01", "cs-001", "08:00", "08:05", "08:12", "selesai"}));
-    insertlastchild(p2, alokasichild({"a02", "cs-002", "08:10", "08:15", "-", "dipanggil"}));
-    insertlastchild(p2, alokasichild({"a03", "cs-003", "08:18", "-", "-", "menunggu"}));
+    // 2. data nomor antrian (child)
+    insertlastchild(findparent(lp, "L01"), alokasichild({"A002", "CS-002", "08:05", "08:10", "08:17", "selesai"}));
+    insertlastchild(findparent(lp, "L01"), alokasichild({"A003", "CS-003", "08:12", "08:18", "08:32", "selesai"}));
+    insertlastchild(findparent(lp, "L02"), alokasichild({"B002", "TL-003", "08:15", "08:19", "08:25", "selesai"}));
+    insertlastchild(findparent(lp, "L02"), alokasichild({"B003", "TL-004", "08:20", "08:26", "08:34", "selesai"}));
+    insertlastchild(findparent(lp, "L04"), alokasichild({"P001", "PR-001", "08:25", "08:27", "-", "dipanggil"}));
+    insertlastchild(findparent(lp, "L03"), alokasichild({"T002", "TL-005", "08:30", "-", "-", "menunggu"}));
+    insertlastchild(findparent(lp, "L05"), alokasichild({"C001", "CS-004", "08:35", "-", "-", "menunggu"}));
 
-    insertlastchild(p1, alokasichild({"a04", "tl-001", "08:02", "08:04", "08:10", "selesai"}));
-    insertlastchild(p1, alokasichild({"a05", "tl-002", "08:12", "-", "-", "menunggu"}));
-
-    // contoh data batal awal untuk fitur saran
-    insertlastchild(p1, alokasichild({"a06", "tl-003", "08:14", "-", "-", "menunggu"}));
-    ubahstatusantrian(lp, lb, "a06", "batal", "08:20", "nasabah meninggalkan area bank");
+    // 3. skenario pembatalan (otomatis masuk listbatal)
+    ubahstatusantrian(lp, lb, "C001", "batal", "08:42", "Nasabah buru-buru");
 }
 
-// i.s. : pilihan terdefinisi
-// f.s. : menampilkan daftar menu utama ke konsol dan membaca input pilihan pengguna
 void tampilkanmenu(int &pilihan) {
     cout << "\n============================================================" << endl;
     cout << "   sistem loket pelayanan & nomor antrian bank (mll-00 & bst)" << endl;
@@ -299,3 +306,5 @@ int main() {
 
     return 0;
 }
+
+
